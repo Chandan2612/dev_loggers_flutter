@@ -1,5 +1,5 @@
-import 'package:dev_loggers_flutter/src/dev_logger_base.dart';
-import 'package:flutter_test/flutter_test.dart';
+import 'package:test/test.dart';
+import 'package:dev_loggers_flutter/dev_loggers_flutter.dart'; 
 
 void main() {
   group('DevLog Utility Tests', () {

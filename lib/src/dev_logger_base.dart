@@ -1,7 +1,6 @@
 import 'dart:io';
-import 'package:flutter/foundation.dart';
 
-/// A utility class for colorful, timestamped logging in Flutter apps.
+/// A utility class for colorful, timestamped logging.
 ///
 /// This class handles ANSI color codes for debug consoles and automatically
 /// strips them for release builds to ensure safe logging in production.
@@ -24,16 +23,17 @@ class DevLog {
   /// Internal reset code to stop coloring after the message.
   static const String _reset = '\x1B[0m';
 
+  /// Detects if the app is running in production mode.
+  ///
+  /// In Dart VM (scripts), this is true if run with --optimize.
+  /// In Flutter, this effectively replaces kDebugMode.
+  static const bool _isRelease = bool.fromEnvironment('dart.vm.product');
+
   /// The main logging method that prints formatted messages to the console.
   ///
   /// * [message]: The object or string you want to log.
   /// * [tag]: A short label to categorize the log (default: 'LOG').
   /// * [color]: The ANSI color code to use (default: [green]).
-  ///
-  /// Example:
-  /// ```dart
-  /// DevLog.log("Hello", tag: "TEST", color: DevLog.blue);
-  /// ```
   static void log(dynamic message, {String tag = 'LOG', String color = green}) {
     DateTime now = DateTime.now();
     String timeStamp = "${now.hour.toString().padLeft(2, '0')}:"
@@ -41,32 +41,24 @@ class DevLog {
                        "${now.second.toString().padLeft(2, '0')}."
                        "${now.millisecond.toString().padLeft(3, '0')}";
 
-    if (kDebugMode) {
-      // stdout.writeln works best for PowerShell color support
+    if (!_isRelease) {
+      // Use stdout for better color support in PowerShell/Terminals
       stdout.writeln('$color[$timeStamp] [$tag]: $message$_reset');
     } else {
-      // Standard print for release mode (Logcat/Console)
+      // Standard print for production (No ANSI colors)
       print('[$timeStamp] [$tag]: $message');
     }
   }
 
   /// Logs a [message] in green with the tag "SUCCESS".
-  ///
-  /// Use this for successful operations, like API responses or login completion.
   static void success(dynamic message) => log(message, tag: 'SUCCESS', color: green);
 
   /// Logs a [message] in red with the tag "ERROR".
-  ///
-  /// Use this inside catch blocks or for validation failures.
   static void error(dynamic message) => log(message, tag: 'ERROR', color: red);
 
   /// Logs a [message] in yellow with the tag "WARN".
-  ///
-  /// Use this for non-critical issues or potential problems.
   static void warn(dynamic message) => log(message, tag: 'WARN', color: yellow);
 
   /// Logs a [message] in cyan with the tag "INFO".
-  ///
-  /// Use this for general app flow tracking.
   static void info(dynamic message) => log(message, tag: 'INFO', color: cyan);
 }

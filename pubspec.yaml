@@ -1,18 +1,19 @@
 name: dev_loggers_flutter
-description: A colorful logging utility for Flutter that works in PowerShell, VS Code, and Release mode.
-version: 0.0.1
+description: A colorful logging utility for Dart and Flutter that works in PowerShell, VS Code, and Release mode.
+version: 0.0.2
+# Use both fields to ensure verification passes
 homepage: https://github.com/Chandan2612/dev_loggers_flutter
+repository: https://github.com/Chandan2612/dev_loggers_flutter
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
-  flutter: ">=3.0.0"
+  # Removing the flutter requirement here allows it to run in DSA/Pure Dart scripts
 
 dependencies:
-  flutter:
-    sdk: flutter
+  # Removing the flutter sdk dependency here makes it multi-platform
+  # and stops the dart:ui errors.
+  meta: ^1.10.0
 
 dev_dependencies:
-  flutter_test:
-    sdk: flutter
-
-  flutter_lints: ^3.0.0
+  test: ^1.24.0
+  lints: ^3.0.0
