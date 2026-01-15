@@ -1,0 +1,18 @@
+name: dev_loggers_flutter
+description: A colorful logging utility for Flutter that works in PowerShell, VS Code, and Release mode.
+version: 0.0.1
+homepage: https://github.com/Chandan2612/dev_loggers_flutter
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+  flutter: ">=3.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^3.0.0
