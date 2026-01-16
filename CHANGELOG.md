@@ -1,3 +1,8 @@
+## 0.0.3
+
+* **Feature**: Enabled logging in both Debug and Release modes.
+* **Compatibility**: Combined `stdout` and `print` for better visibility across IDEs and production logs.
+
 ## 0.0.2
 
 * **Major Fix**: Removed `package:flutter/foundation.dart` to support Pure Dart/CLI environments.

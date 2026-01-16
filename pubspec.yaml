@@ -1,6 +1,6 @@
 name: dev_loggers_flutter
 description: A colorful logging utility for Dart and Flutter that works in PowerShell, VS Code, and Release mode.
-version: 0.0.2
+version: 0.0.3
 # Use both fields to ensure verification passes
 homepage: https://github.com/Chandan2612/dev_loggers_flutter
 repository: https://github.com/Chandan2612/dev_loggers_flutter
